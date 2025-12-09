@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model siswa{
+  kode            Int       @id @default(autoincrement())
+  name_siswa      String    @db.VarChar(100)
+  alamat_siswa    String    @db.VarChar(255)
+  tanggal_siswa   DateTime  @db.Date
+  jurusan_siswa   String    @db.VarChar(255)
+  createdAt      DateTime  @default(now())
+
+}
